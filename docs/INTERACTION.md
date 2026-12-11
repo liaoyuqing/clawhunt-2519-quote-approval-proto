@@ -13,7 +13,7 @@
 
 | 路由 | 页面 |
 |------|------|
-| `#/sales/approvals?tab=todo\|mine\|done&role=<角色id>` | 审批列表（三个标签页） |
+| `#/sales/approvals?tab=pending\|mine\|done&role=<角色id>` | 审批列表（三个标签页） |
 | `#/sales/approvals/<报价单号>` | 审批详情页 |
 | `#/sales/approvals/<报价单号>/versions` | 版本对比页（V1 / V2） |
 | `#/boards` | 画板索引页（15 张画板一览） |
@@ -22,7 +22,7 @@ URL 查询参数：
 
 | 参数 | 取值 | 作用 |
 |------|------|------|
-| `tab` | `todo` / `mine` / `done` | 列表当前标签页 |
+| `tab` | `pending` / `mine` / `done` | 列表当前标签页 |
 | `role` | `A-107` / `B-012` / `C-004` / `D-001` | 当前登录角色，决定列表内容 |
 | `mode` | `empty` / `loading` / `error` | 列表的异常 / 空 / 加载态画板 |
 | `modal` | `reject` | 详情页自动打开驳回弹窗 |
@@ -36,7 +36,7 @@ URL 查询参数：
 
 | 标签页 | 入口 | 内容（运营总监 · C-004 视角） | 画板 |
 |--------|------|---------------------------|------|
-| 待我审批 | `#/sales/approvals?tab=todo&role=C-004` | 3 条：`QT-2026-00423`、`QT-2026-00402`（超时）、`QT-2026-00436` | `board-01-list-todo.png` |
+| 待我审批 | `#/sales/approvals?tab=pending&role=C-004` | 3 条：`QT-2026-00423`、`QT-2026-00402`（超时）、`QT-2026-00436` | `board-01-list-pending.png` |
 | 我发起的 | `#/sales/approvals?tab=mine&role=A-107` | 3 条：招商专员 A-107 发起，含「V1 已驳回，可修改后提交 V2」 | `board-02-list-mine.png` |
 | 已处理 | `#/sales/approvals?tab=done&role=C-004` | 2 条：`QT-2026-00391`（已生效）、`QT-2026-00355`（已转交） | `board-03-list-done.png` |
 
@@ -63,9 +63,9 @@ URL 查询参数：
 
 | 状态 | 入口 | 画面 | 画板 |
 |------|------|------|------|
-| 无待审批空态 | `#/sales/approvals?tab=todo&role=B-012&mode=empty` | 虚线插画 + 「暂无待审批」+ 说明 + 「查看我发起的」按钮 | `board-10-empty-todo.png` |
-| 加载 | `#/sales/approvals?tab=todo&role=C-004&mode=loading` | 「正在获取审批单数据，请稍候…」+ 骨架行 | `board-13-loading.png` |
-| 报错 | `#/sales/approvals?tab=todo&role=C-004&mode=error` | 红色「加载失败」+ 错误码 `APPROVAL_LIST_FETCH_FAILED` + 「重新加载」 | `board-14-error.png` |
+| 无待审批空态 | `#/sales/approvals?tab=pending&role=B-012&mode=empty` | 虚线插画 + 「暂无待审批」+ 说明 + 「查看我发起的」按钮 | `board-10-empty-pending.png` |
+| 加载 | `#/sales/approvals?tab=pending&role=C-004&mode=loading` | 「正在获取审批单数据，请稍候…」+ 骨架行 | `board-13-loading.png` |
+| 报错 | `#/sales/approvals?tab=pending&role=C-004&mode=error` | 红色「加载失败」+ 错误码 `APPROVAL_LIST_FETCH_FAILED` + 「重新加载」 | `board-14-error.png` |
 
 ---
 

@@ -34,7 +34,7 @@
 
   var state = {
     role: 'C-004',
-    tab: 'todo',
+    tab: 'pending',
     detailId: null,
     board: null
   };
@@ -60,7 +60,7 @@
 
   var NAV = [
     { group: '页面', items: [
-      { hash: '#/sales/approvals?tab=todo&role=C-004', label: '审批列表 / 待我审批' },
+      { hash: '#/sales/approvals?tab=pending&role=C-004', label: '审批列表 / 待我审批' },
       { hash: '#/sales/approvals?tab=mine&role=A-107', label: '审批列表 / 我发起的' },
       { hash: '#/sales/approvals?tab=done&role=C-004', label: '审批列表 / 已处理' },
       { hash: '#/sales/approvals/QT-2026-00423', label: '审批详情（示例）' },
@@ -112,7 +112,7 @@
 
   // —— 审批列表页 ——
   var TABS = [
-    { id: 'todo', label: '待我审批' },
+    { id: 'pending', label: '待我审批' },
     { id: 'mine', label: '我发起的' },
     { id: 'done', label: '已处理' }
   ];
@@ -165,12 +165,12 @@
 
   function renderList(query) {
     var role = query.role || state.role;
-    var tab = query.tab || 'todo';
+    var tab = query.tab || 'pending';
     state.role = role; state.tab = tab;
     var mode = query.mode || 'normal';
     var roleDef = null;
     M.roles.forEach(function (r) { if (r.id === role) roleDef = r; });
-    var bucket = M.lists[role] || { todo: [], mine: [], done: [] };
+    var bucket = M.lists[role] || { pending: [], mine: [], done: [] };
     var rows = bucket[tab] || [];
 
     var h = '';
@@ -201,7 +201,7 @@
       h += '<div class="card"><div class="card-hd"><h3>' + esc((TABS.filter(function (t) { return t.id === tab; })[0] || {}).label) + '</h3></div><div class="card-bd">' + emptyState('error') + '</div></div>';
       return h;
     }
-    if (tab === 'todo' && !rows.length) {
+    if (tab === 'pending' && !rows.length) {
       h += '<div class="card"><div class="card-hd"><h3>待我审批</h3><span class="hint">0 条</span></div><div class="card-bd">' + emptyState('empty') + '</div></div>';
       return h;
     }

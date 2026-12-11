@@ -102,20 +102,20 @@ test('AC4 超时样例单 QT-2026-00402 标记为超时且已通知上级', () =
 
 // —— AC5：空态 / 冲突 / 提交失败 ——
 test('AC5 空态：运营总监待我审批有 3 条；招商主管待我审批无数据时走空态', () => {
-  assert.strictEqual(M.lists['C-004'].todo.length, 3);
-  assert.strictEqual(M.lists['B-012'].todo.length, 1);
+  assert.strictEqual(M.lists['C-004'].pending.length, 3);
+  assert.strictEqual(M.lists['B-012'].pending.length, 1);
 });
 
 test('AC5 列表三个标签页齐备：待我审批 / 我发起的 / 已处理', () => {
   ['A-107', 'B-012', 'C-004', 'D-001'].forEach((r) => {
-    assert.ok(Array.isArray(M.lists[r].todo), r + ' 缺 todo');
+    assert.ok(Array.isArray(M.lists[r].pending), r + ' 缺 pending');
     assert.ok(Array.isArray(M.lists[r].mine), r + ' 缺 mine');
     assert.ok(Array.isArray(M.lists[r].done), r + ' 缺 done');
   });
 });
 
 test('AC5 列表行字段齐全：报价单号 / 企业 / 空间 / 租期 / 折扣率 / 成交总价 / 层级 / 提交时间 / 状态', () => {
-  const row = M.lists['C-004'].todo[0];
+  const row = M.lists['C-004'].pending[0];
   ['id', 'company', 'space', 'term', 'discountRate', 'dealTotal', 'tier', 'submittedAt', 'status'].forEach((k) => {
     assert.ok(row[k] !== undefined && row[k] !== null && row[k] !== '', '缺字段 ' + k);
   });

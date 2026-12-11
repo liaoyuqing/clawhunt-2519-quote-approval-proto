@@ -148,21 +148,21 @@
         A.toast('V2 已提交，重新进入审批流程（当前层级：招商主管）');
         return;
       case 'goto-approvals':
-        global.location.hash = '#/sales/approvals?tab=todo&role=C-004';
+        global.location.hash = '#/sales/approvals?tab=pending&role=C-004';
         return;
       case 'goto-mine':
         global.location.hash = '#/sales/approvals?tab=mine&role=A-107';
         return;
       case 'retry-list':
-        global.location.hash = '#/sales/approvals?tab=todo&role=C-004';
+        global.location.hash = '#/sales/approvals?tab=pending&role=C-004';
         A.toast('已重新加载');
         return;
       case 'conflict-refresh':
-        global.location.hash = '#/sales/approvals?tab=todo&role=C-004';
+        global.location.hash = '#/sales/approvals?tab=pending&role=C-004';
         A.toast('列表已刷新，该审批已由他人处理');
         return;
       case 'conflict-back':
-        global.location.hash = '#/sales/approvals?tab=todo&role=C-004';
+        global.location.hash = '#/sales/approvals?tab=pending&role=C-004';
         return;
       default:
         return;
@@ -180,7 +180,7 @@
     }
     if (t.hasAttribute('data-role')) {
       var p2 = A.parseHash();
-      var tab = p2.query.tab || 'todo';
+      var tab = p2.query.tab || 'pending';
       global.location.hash = '#/sales/approvals?tab=' + tab + '&role=' + t.getAttribute('data-role');
       return;
     }

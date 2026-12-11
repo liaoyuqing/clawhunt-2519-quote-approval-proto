@@ -75,7 +75,7 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 │  └─ INTERACTION.md           # 交互说明（逐页面 / 逐操作的入口→操作→预期）
 └─ evidence/
    ├─ screenshots/             # 15 张画板截图（真实截取本原型页面）
-   │  ├─ board-01-list-todo.png
+   │  ├─ board-01-list-pending.png
    │  ├─ board-02-list-mine.png
    │  ├─ board-03-list-done.png
    │  ├─ board-04-detail-supervisor.png
@@ -84,7 +84,7 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
    │  ├─ board-07-reject-reason-required.png
    │  ├─ board-08-version-diff.png
    │  ├─ board-09-overtime.png
-   │  ├─ board-10-empty-todo.png
+   │  ├─ board-10-empty-pending.png
    │  ├─ board-11-conflict.png
    │  ├─ board-12-submit-failed.png
    │  ├─ board-13-loading.png
@@ -102,7 +102,7 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 
 | # | 画板 | 对应 AC | 入口 | 截图文件 |
 |---|------|---------|------|---------|
-| 01 | 审批列表 · 待我审批（运营总监视角，3 条） | AC5 / 列表 | `#/sales/approvals?tab=todo&role=C-004` | `evidence/screenshots/board-01-list-todo.png` |
+| 01 | 审批列表 · 待我审批（运营总监视角，3 条） | AC5 / 列表 | `#/sales/approvals?tab=pending&role=C-004` | `evidence/screenshots/board-01-list-pending.png` |
 | 02 | 审批列表 · 我发起的（招商专员视角，3 条） | AC5 / 列表 | `#/sales/approvals?tab=mine&role=A-107` | `evidence/screenshots/board-02-list-mine.png` |
 | 03 | 审批列表 · 已处理（运营总监视角，2 条） | AC5 / 列表 | `#/sales/approvals?tab=done&role=C-004` | `evidence/screenshots/board-03-list-done.png` |
 | 04 | 审批详情 · 超出 0-5 个百分点 → 招商主管 | **AC1** | `#/sales/approvals/QT-2026-00417` | `evidence/screenshots/board-04-detail-supervisor.png` |
@@ -111,11 +111,11 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 | 07 | 驳回弹窗 · 未填写原因不可提交（附录屏） | **AC2** | `#/sales/approvals/QT-2026-00417?modal=reject&demo=error` | `evidence/screenshots/board-07-reject-reason-required.png` |
 | 08 | 版本对比 · V1 与 V2 变化字段高亮 | **AC3** | `#/sales/approvals/QT-2026-00417/versions` | `evidence/screenshots/board-08-version-diff.png` |
 | 09 | 超时标记 · 超过 48 小时未处理并提示已通知上级 | **AC4** | `#/sales/approvals/QT-2026-00402` | `evidence/screenshots/board-09-overtime.png` |
-| 10 | 无待审批空态 | **AC5** | `#/sales/approvals?tab=todo&role=B-012&mode=empty` | `evidence/screenshots/board-10-empty-todo.png` |
+| 10 | 无待审批空态 | **AC5** | `#/sales/approvals?tab=pending&role=B-012&mode=empty` | `evidence/screenshots/board-10-empty-pending.png` |
 | 11 | 审批已被他人处理的冲突提示 | **AC5** | `#/sales/approvals/QT-2026-00436?mode=conflict` | `evidence/screenshots/board-11-conflict.png` |
 | 12 | 提交失败提示 | **AC5** | `#/sales/approvals/QT-2026-00436?mode=submit-fail` | `evidence/screenshots/board-12-submit-failed.png` |
-| 13 | 加载骨架屏 | 范围要求 | `#/sales/approvals?tab=todo&role=C-004&mode=loading` | `evidence/screenshots/board-13-loading.png` |
-| 14 | 报错状态 | 范围要求 | `#/sales/approvals?tab=todo&role=C-004&mode=error` | `evidence/screenshots/board-14-error.png` |
+| 13 | 加载骨架屏 | 范围要求 | `#/sales/approvals?tab=pending&role=C-004&mode=loading` | `evidence/screenshots/board-13-loading.png` |
+| 14 | 报错状态 | 范围要求 | `#/sales/approvals?tab=pending&role=C-004&mode=error` | `evidence/screenshots/board-14-error.png` |
 | 15 | 审批通过 · 报价单「已生效」并可导出 PDF | 规则 | `#/sales/approvals/QT-2026-00391` | `evidence/screenshots/board-15-effective-pdf.png` |
 
 截图均由本机 Edge 无头模式**真实截取本原型页面**生成（`scripts/capture-evidence.mjs`），
@@ -146,7 +146,7 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 |---|--------|---------------|-------------|
 | 1 | 审批层级规则 | `assets/rules.js` `BANDS` + `levelByExcess(excess)` | 调用规则模板服务传入 `excess`，返回层级枚举 |
 | 2 | 发起人权限上限 | `assets/rules.js` `STARTER_CAP`（1.00 个百分点） | 由规则模板按发起人角色与授权范围返回 |
-| 3 | 审批列表 | `assets/mock-data.js` `lists` | `GET /api/v1/approvals?tab=todo\|mine\|done` |
+| 3 | 审批列表 | `assets/mock-data.js` `lists` | `GET /api/v1/approvals?tab=pending\|mine\|done` |
 | 4 | 审批详情 | `assets/mock-data.js` `quotes` | `GET /api/v1/approvals/{quote_id}` |
 | 5 | 提交审批意见 | `main.js` `onAction` | `POST /api/v1/approvals/{quote_id}/decisions`（`agree` / `reject`） |
 | 6 | 驳回校验 | `rules.js` `validateRejectReason` + 弹窗前端拦截 | 后端同样做非空校验，前端校验仅作体验 |

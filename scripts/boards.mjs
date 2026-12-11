@@ -4,9 +4,9 @@
 
 export const BOARDS = [
   {
-    id: '01-list-todo', file: 'board-01-list-todo.png',
+    id: '01-list-pending', file: 'board-01-list-pending.png',
     title: '审批列表 · 待我审批（运营总监视角）', ac: 'AC5/列表',
-    hash: '#/sales/approvals?tab=todo&role=C-004',
+    hash: '#/sales/approvals?tab=pending&role=C-004',
     assertions: ['待我审批', '我发起的', '已处理', 'QT-2026-00423', 'QT-2026-00402', '整体折扣率', '成交总价', '审批至 运营总监']
   },
   {
@@ -58,9 +58,9 @@ export const BOARDS = [
     assertions: ['超时提醒', '超过 48 小时未处理', '已通知上级', '超时线']
   },
   {
-    id: '10-empty-todo', file: 'board-10-empty-todo.png',
+    id: '10-empty-pending', file: 'board-10-empty-pending.png',
     title: '无待审批空态', ac: 'AC5',
-    hash: '#/sales/approvals?tab=todo&role=B-012&mode=empty',
+    hash: '#/sales/approvals?tab=pending&role=B-012&mode=empty',
     assertions: ['暂无待审批', '当前没有需要你处理的报价审批单', '查看我发起的']
   },
   {
@@ -78,13 +78,13 @@ export const BOARDS = [
   {
     id: '13-loading', file: 'board-13-loading.png',
     title: '加载骨架屏', ac: '范围要求',
-    hash: '#/sales/approvals?tab=todo&role=C-004&mode=loading',
+    hash: '#/sales/approvals?tab=pending&role=C-004&mode=loading',
     assertions: ['加载中', '正在获取审批单数据']
   },
   {
     id: '14-error', file: 'board-14-error.png',
     title: '报错状态', ac: '范围要求',
-    hash: '#/sales/approvals?tab=todo&role=C-004&mode=error',
+    hash: '#/sales/approvals?tab=pending&role=C-004&mode=error',
     assertions: ['加载失败', 'APPROVAL_LIST_FETCH_FAILED', '重新加载']
   },
   {

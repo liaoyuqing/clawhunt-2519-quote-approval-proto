@@ -117,7 +117,7 @@
 
   // —— 画板索引 ——
   var BOARDS = [
-    { id: 'list-todo', ac: 'AC5 / 列表', title: '审批列表 · 待我审批（运营总监视角，3 条待办）', hash: '#/sales/approvals?tab=todo&role=C-004', file: 'board-01-list-todo.png' },
+    { id: 'list-pending', ac: 'AC5 / 列表', title: '审批列表 · 待我审批（运营总监视角，3 条待办）', hash: '#/sales/approvals?tab=pending&role=C-004', file: 'board-01-list-pending.png' },
     { id: 'list-mine', ac: 'AC5 / 列表', title: '审批列表 · 我发起的（招商专员视角，3 条）', hash: '#/sales/approvals?tab=mine&role=A-107', file: 'board-02-list-mine.png' },
     { id: 'list-done', ac: 'AC5 / 列表', title: '审批列表 · 已处理（运营总监视角，2 条）', hash: '#/sales/approvals?tab=done&role=C-004', file: 'board-03-list-done.png' },
     { id: 'detail-supervisor', ac: 'AC1', title: '审批详情 · 超出 0-5 个百分点 → 招商主管', hash: '#/sales/approvals/QT-2026-00417', file: 'board-04-detail-supervisor.png' },
@@ -126,11 +126,11 @@
     { id: 'reject-reason', ac: 'AC2', title: '驳回弹窗 · 未填原因不可提交（附录屏）', hash: '#/sales/approvals/QT-2026-00417?modal=reject&demo=error', file: 'board-07-reject-reason-required.png' },
     { id: 'version-diff', ac: 'AC3', title: '版本对比 · V1 与 V2 变化字段高亮', hash: '#/sales/approvals/QT-2026-00417/versions', file: 'board-08-version-diff.png' },
     { id: 'overtime', ac: 'AC4', title: '超时标记 · 超过 48 小时未处理并提示已通知上级', hash: '#/sales/approvals/QT-2026-00402', file: 'board-09-overtime.png' },
-    { id: 'empty', ac: 'AC5', title: '无待审批空态（招商主管视角）', hash: '#/sales/approvals?tab=todo&role=B-012&mode=empty', file: 'board-10-empty-todo.png' },
+    { id: 'empty', ac: 'AC5', title: '无待审批空态（招商主管视角）', hash: '#/sales/approvals?tab=pending&role=B-012&mode=empty', file: 'board-10-empty-pending.png' },
     { id: 'conflict', ac: 'AC5', title: '审批已被他人处理的冲突提示', hash: '#/sales/approvals/QT-2026-00436?mode=conflict', file: 'board-11-conflict.png' },
     { id: 'submit-fail', ac: 'AC5', title: '提交失败提示', hash: '#/sales/approvals/QT-2026-00436?mode=submit-fail', file: 'board-12-submit-failed.png' },
-    { id: 'loading', ac: '范围要求', title: '加载骨架屏', hash: '#/sales/approvals?tab=todo&role=C-004&mode=loading', file: 'board-13-loading.png' },
-    { id: 'error', ac: '范围要求', title: '报错状态', hash: '#/sales/approvals?tab=todo&role=C-004&mode=error', file: 'board-14-error.png' },
+    { id: 'loading', ac: '范围要求', title: '加载骨架屏', hash: '#/sales/approvals?tab=pending&role=C-004&mode=loading', file: 'board-13-loading.png' },
+    { id: 'error', ac: '范围要求', title: '报错状态', hash: '#/sales/approvals?tab=pending&role=C-004&mode=error', file: 'board-14-error.png' },
     { id: 'effective', ac: '规则', title: '审批通过 → 报价单「已生效」并可导出 PDF', hash: '#/sales/approvals/QT-2026-00391', file: 'board-15-effective-pdf.png' }
   ];
 

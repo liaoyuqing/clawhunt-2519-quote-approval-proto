@@ -328,7 +328,7 @@
 
   var lists = {
     'A-107': {
-      todo: [],
+      pending: [],
       mine: [
         listRow(quotes['QT-2026-00417'], { state: 'V1 已驳回，可修改后提交 V2' }),
         listRow(quotes['QT-2026-00423'], { state: '审批中 · 运营总监' }),
@@ -340,7 +340,7 @@
       ]
     },
     'B-012': {
-      todo: [ listRow(quotes['QT-2026-00417'], { state: '待招商主管审批' }) ],
+      pending: [ listRow(quotes['QT-2026-00417'], { state: '待招商主管审批' }) ],
       mine: [],
       done: [
         listRow(quotes['QT-2026-00377'], { state: '已驳回' }),
@@ -348,7 +348,7 @@
       ]
     },
     'C-004': {
-      todo: [
+      pending: [
         listRow(quotes['QT-2026-00423'], { state: '待运营总监审批' }),
         listRow(quotes['QT-2026-00402'], { state: '待运营总监审批（已超时）' }),
         listRow(quotes['QT-2026-00436'], { state: '待运营总监审批' })
@@ -360,7 +360,7 @@
       ]
     },
     'D-001': {
-      todo: [ listRow(quotes['QT-2026-00438'], { state: '待总经理审批' }) ],
+      pending: [ listRow(quotes['QT-2026-00438'], { state: '待总经理审批' }) ],
       mine: [],
       done: [ listRow(quotes['QT-2026-00388'], { state: '已同意 · 报价单已生效' }) ]
     }

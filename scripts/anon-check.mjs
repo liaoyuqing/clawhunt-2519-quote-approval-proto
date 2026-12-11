@@ -46,7 +46,7 @@ const KEY_FILES = [
   'evidence/screenshots/board-07-reject-reason-required.png',
   'evidence/screenshots/board-08-version-diff.png',
   'evidence/screenshots/board-09-overtime.png',
-  'evidence/screenshots/board-10-empty-todo.png',
+  'evidence/screenshots/board-10-empty-pending.png',
   'evidence/screenshots/board-11-conflict.png',
   'evidence/screenshots/board-12-submit-failed.png'
 ];

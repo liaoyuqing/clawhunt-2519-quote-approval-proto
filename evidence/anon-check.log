@@ -1,26 +1,26 @@
 ANON-CHECK repo=liaoyuqing/clawhunt-2519-quote-approval-proto branch=main（全部请求不带任何鉴权头、不带 token）
 codeload_tarball HTTP=200 (匿名 HEAD) PASS
 repo_page HTTP=200 (匿名 HEAD) PASS
-file README.md HTTP=200 bytes=13635 PASS
+file README.md HTTP=200 bytes=14385 PASS
 file index.html HTTP=200 bytes=550 PASS
 file package.json HTTP=200 bytes=518 PASS
-file docs/INTERACTION.md HTTP=200 bytes=11438 PASS
-file assets/rules.js HTTP=200 bytes=4247 PASS
+file docs/INTERACTION.md HTTP=200 bytes=11760 PASS
+file assets/rules.js HTTP=200 bytes=5293 PASS
 file assets/mock-data.js HTTP=200 bytes=16272 PASS
-file test/rules.test.js HTTP=200 bytes=7542 PASS
+file test/rules.test.js HTTP=200 bytes=9091 PASS
 file scripts/capture-evidence.mjs HTTP=200 bytes=4522 PASS
 file scripts/run-tests.mjs HTTP=200 bytes=1036 PASS
-file evidence/ac-states.log HTTP=200 bytes=5220 PASS
-file evidence/dom-assert.log HTTP=200 bytes=1307 PASS
-file evidence/test-run.log HTTP=200 bytes=1587 PASS
+file evidence/ac-states.log HTTP=200 bytes=5430 PASS
+file evidence/dom-assert.log HTTP=200 bytes=1308 PASS
+file evidence/test-run.log HTTP=200 bytes=1712 PASS
 file evidence/capture-run.log HTTP=200 bytes=875 PASS
-file evidence/screenshots/index.json HTTP=200 bytes=6491 PASS
-file evidence/screenshots/board-04-detail-supervisor.png HTTP=200 bytes=115884 PASS
-file evidence/screenshots/board-07-reject-reason-required.png HTTP=200 bytes=143993 PASS
+file evidence/screenshots/index.json HTTP=200 bytes=6746 PASS
+file evidence/screenshots/board-04-detail-supervisor.png HTTP=200 bytes=116969 PASS
+file evidence/screenshots/board-07-reject-reason-required.png HTTP=200 bytes=145696 PASS
 file evidence/screenshots/board-08-version-diff.png HTTP=200 bytes=105206 PASS
-file evidence/screenshots/board-09-overtime.png HTTP=200 bytes=115087 PASS
+file evidence/screenshots/board-09-overtime.png HTTP=200 bytes=116210 PASS
 file evidence/screenshots/board-10-empty-pending.png HTTP=200 bytes=57212 PASS
-file evidence/screenshots/board-11-conflict.png HTTP=200 bytes=108391 PASS
-file evidence/screenshots/board-12-submit-failed.png HTTP=200 bytes=114975 PASS
+file evidence/screenshots/board-11-conflict.png HTTP=200 bytes=109617 PASS
+file evidence/screenshots/board-12-submit-failed.png HTTP=200 bytes=116094 PASS
 SUMMARY key_files_pass=21 fail=0
 RESULT PASS

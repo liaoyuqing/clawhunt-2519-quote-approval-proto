@@ -38,7 +38,7 @@ python -m http.server 8080
 
 ```
 cd <仓库根目录>
-node --test test/                  # 业务规则单测（node:test，零依赖）
+node scripts/run-tests.mjs         # 业务规则单测（node:test，零依赖），并把真实输出以 UTF-8 写入 evidence/test-run.log
 node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 ```
 
@@ -49,7 +49,7 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 [summary] evidence=<本工程目录>/evidence
 ```
 
-退出码：`node --test` 为 `0`；`capture-evidence.mjs` 有断言未命中时为 `1`，找不到浏览器时为 `2`。
+退出码：`run-tests.mjs` 全通过为 `0`（透传 `node --test` 的退出码）；`capture-evidence.mjs` 有断言未命中时为 `1`，找不到浏览器时为 `2`。
 
 ---
 
@@ -68,7 +68,9 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 │  └─ main.js                  # 路由分发与全部交互绑定
 ├─ scripts/
 │  ├─ boards.mjs               # 画板清单（入口 hash / 截图文件名 / 必须命中的关键文案）
-│  └─ capture-evidence.mjs     # 逐张截图 + DOM 断言 + 生成证据日志
+│  ├─ capture-evidence.mjs     # 逐张截图 + DOM 断言 + 生成证据日志（含 UTF-8 运行日志）
+│  ├─ run-tests.mjs            # 跑 node:test 并把真实输出写入 evidence/test-run.log（UTF-8）
+│  └─ anon-check.mjs           # 无 token 匿名访问复核（仓库与关键文件 HTTP 200）
 ├─ test/
 │  └─ rules.test.js            # 业务规则单测（17 个用例）
 ├─ docs/
@@ -93,7 +95,9 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
    │  └─ index.json            # 画板 → 截图 → 断言清单（机器可读）
    ├─ ac-states.log            # AC × 状态 × 期望 × 实测 × 证据文件（同值文本日志）
    ├─ dom-assert.log           # 每张画板的截图字节数与 DOM 断言结果
-   └─ test-run.log             # node --test 真实输出
+   ├─ test-run.log             # node --test 真实输出（UTF-8）
+   ├─ capture-run.log          # 截图脚本真实输出（UTF-8，脚本自写）
+   └─ anon-check.log           # 匿名访问复核真实输出（UTF-8）
 ```
 
 ---
@@ -175,7 +179,7 @@ node scripts/capture-evidence.mjs  # 重新截取全部画板并做 DOM 断言
 命令一：业务规则单测
 
 ```
-node --test test/
+node scripts/run-tests.mjs
 ```
 
 预期：17 个用例全部通过，输出尾部为

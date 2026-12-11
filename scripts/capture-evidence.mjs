@@ -45,6 +45,8 @@ function fileUrl(hash) {
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'proto-evidence-'));
 const assertLog = [];
+const runLog = [];
+function log(line) { runLog.push(line); console.log(line); }
 const stateLog = [];
 let failed = 0;
 
@@ -71,7 +73,7 @@ for (const b of BOARDS) {
   assertLog.push('[board] ' + b.id + ' shot=' + (shotOk ? 'OK' : 'FAIL') + ' shot_bytes=' + bytes +
     ' assertions=' + b.assertions.length + ' missing=' + (missing.length ? missing.join('|') : 'none') +
     ' result=' + (pass ? 'PASS' : 'FAIL'));
-  console.log('[board] ' + b.id + ' ' + (pass ? 'PASS' : 'FAIL') + ' shot=' + bytes + 'B missing=' + (missing.join('|') || 'none'));
+  log('[board] ' + b.id + ' ' + (pass ? 'PASS' : 'FAIL') + ' shot=' + bytes + 'B missing=' + (missing.join('|') || 'none'));
 
   const actual = pass ? '截图已生成且全部关键文案命中' : ('缺失: ' + (missing.join('|') || '截图生成失败'));
   stateLog.push('AC=' + b.ac + ' | BOARD=' + b.id + ' | STATE=' + b.title +
@@ -94,6 +96,7 @@ fs.writeFileSync(path.join(SHOTS, 'index.json'), JSON.stringify({
 }, null, 2) + '\n', 'utf8');
 
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log('[summary] boards=' + BOARDS.length + ' failed=' + failed);
-console.log('[summary] evidence=' + OUT);
+log('[summary] boards=' + BOARDS.length + ' failed=' + failed);
+log('[summary] evidence=<repo>/evidence');
+fs.writeFileSync(path.join(OUT, 'capture-run.log'), runLog.join('\n') + '\n', 'utf8');
 process.exit(failed ? 1 : 0);

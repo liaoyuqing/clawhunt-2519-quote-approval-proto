@@ -1,4 +1,4 @@
-// anon-check.mjs — 匿名（不带任何 token）复核公开仓库可读，并逐个取关键文件确认公开可读。
+// anon-check.mjs — 匿名（不带任何凭据）复核公开仓库可读，并逐个取关键文件确认公开可读。
 // 用法：node scripts/anon-check.mjs <repo_url> [分支]
 // 产出：evidence/anon-check.log
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ const owner = m[1], repo = m[2];
 const out = [];
 function log(s) { out.push(s); console.log(s); }
 
-log('ANON-CHECK repo=' + owner + '/' + repo + ' branch=' + branch + '（请求不带 Authorization / token）');
+log('ANON-CHECK repo=' + owner + '/' + repo + ' branch=' + branch + '（全部请求不带任何鉴权头、不带 token）');
 
 const codeload = 'https://codeload.github.com/' + owner + '/' + repo + '/tar.gz/refs/heads/' + branch;
 let tarStatus = 0;
@@ -39,9 +39,11 @@ const KEY_FILES = [
   'assets/mock-data.js',
   'test/rules.test.js',
   'scripts/capture-evidence.mjs',
+  'scripts/run-tests.mjs',
   'evidence/ac-states.log',
   'evidence/dom-assert.log',
   'evidence/test-run.log',
+  'evidence/capture-run.log',
   'evidence/screenshots/index.json',
   'evidence/screenshots/board-04-detail-supervisor.png',
   'evidence/screenshots/board-07-reject-reason-required.png',
@@ -71,6 +73,6 @@ log('SUMMARY key_files_pass=' + ok + ' fail=' + bad);
 log('RESULT ' + (tarStatus === 200 && bad === 0 ? 'PASS' : 'FAIL'));
 
 const logPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'evidence', 'anon-check.log');
-try { fs.mkdirSync(path.dirname(logPath), { recursive: true }); fs.writeFileSync(logPath, out.join('\n') + '\n', 'utf8'); console.log('log=' + logPath); } catch (e) { console.log('log 写入失败: ' + e.message); }
+try { fs.mkdirSync(path.dirname(logPath), { recursive: true }); fs.writeFileSync(logPath, out.join('\n') + '\n', 'utf8'); console.log('log=' + path.relative(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), logPath).replace(/\\/g, '/')); } catch (e) { console.log('log 写入失败: ' + e.message); }
 
 process.exit(tarStatus === 200 && bad === 0 ? 0 : 1);

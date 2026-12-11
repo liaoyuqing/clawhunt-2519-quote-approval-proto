@@ -55,7 +55,13 @@ let ok = 0, bad = 0;
 for (const f of KEY_FILES) {
   const url = 'https://raw.githubusercontent.com/' + owner + '/' + repo + '/' + branch + '/' + f;
   let status = 0, len = 0;
-  try { const r = await fetch(url, { redirect: 'follow' }); status = r.status; if (r.ok) { const b = Buffer.from(await r.arrayBuffer()); len = b.length; } } catch (e) { status = 0; }
+  // 网络抖动会偶发返回 status=0（连接被重置），重试 3 次再判定，避免把网络抖动误判成仓库不可读。
+  for (let attempt = 0; attempt < 3; attempt++) {
+    status = 0; len = 0;
+    try { const r = await fetch(url, { redirect: 'follow' }); status = r.status; if (r.ok) { const b = Buffer.from(await r.arrayBuffer()); len = b.length; } } catch (e) { status = 0; }
+    if (status === 200 && len > 0) break;
+    await new Promise((res) => setTimeout(res, 1500 * (attempt + 1)));
+  }
   const pass = status === 200 && len > 0;
   if (pass) ok++; else bad++;
   log('file ' + f + ' HTTP=' + status + ' bytes=' + len + ' ' + (pass ? 'PASS' : 'FAIL'));

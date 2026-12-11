@@ -3,6 +3,7 @@
 // 产出：evidence/anon-check.log
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const repoUrl = process.argv[2];
 const branch = process.argv[3] || 'main';
@@ -69,9 +70,7 @@ for (const f of KEY_FILES) {
 log('SUMMARY key_files_pass=' + ok + ' fail=' + bad);
 log('RESULT ' + (tarStatus === 200 && bad === 0 ? 'PASS' : 'FAIL'));
 
-const here = path.dirname(fileURLToPathSafe(import.meta.url));
-function fileURLToPathSafe(u) { return u.replace('file:///', '').replace(/^([A-Za-z]):/, (m, d) => d + ':'); }
-const logPath = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(?:([A-Za-z]):)/, '$1:')), '..', 'evidence', 'anon-check.log');
+const logPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'evidence', 'anon-check.log');
 try { fs.mkdirSync(path.dirname(logPath), { recursive: true }); fs.writeFileSync(logPath, out.join('\n') + '\n', 'utf8'); console.log('log=' + logPath); } catch (e) { console.log('log 写入失败: ' + e.message); }
 
 process.exit(tarStatus === 200 && bad === 0 ? 0 : 1);

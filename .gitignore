@@ -1,0 +1,9 @@
+# 本地产物与依赖（交付证据目录 evidence/ 下的日志是交付物，不排除）
+node_modules/
+.venv/
+*.tsbuildinfo
+test-results/
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{
+  "name": "clawhunt-2519-quote-approval-proto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "报价审批可点击原型（SL-APPROVAL）· Stage i 蓝图 · 工单 S1-PROTO-019 / pid 2519 · 纯静态，零依赖",
+  "scripts": {
+    "test": "node --test test/",
+    "evidence": "node scripts/capture-evidence.mjs",
+    "serve": "python -m http.server 8080"
+  },
+  "license": "UNLICENSED"
+}

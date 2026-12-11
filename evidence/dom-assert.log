@@ -1,0 +1,15 @@
+[board] 01-list-todo shot=OK shot_bytes=85501 assertions=8 missing=none result=PASS
+[board] 02-list-mine shot=OK shot_bytes=82972 assertions=4 missing=none result=PASS
+[board] 03-list-done shot=OK shot_bytes=72955 assertions=4 missing=none result=PASS
+[board] 04-detail-supervisor shot=OK shot_bytes=115884 assertions=15 missing=none result=PASS
+[board] 05-detail-director shot=OK shot_bytes=116036 assertions=8 missing=none result=PASS
+[board] 06-detail-gm shot=OK shot_bytes=113920 assertions=7 missing=none result=PASS
+[board] 07-reject-reason-required shot=OK shot_bytes=143993 assertions=5 missing=none result=PASS
+[board] 08-version-diff shot=OK shot_bytes=105206 assertions=8 missing=none result=PASS
+[board] 09-overtime shot=OK shot_bytes=115087 assertions=4 missing=none result=PASS
+[board] 10-empty-todo shot=OK shot_bytes=57212 assertions=3 missing=none result=PASS
+[board] 11-conflict shot=OK shot_bytes=108391 assertions=4 missing=none result=PASS
+[board] 12-submit-failed shot=OK shot_bytes=114975 assertions=3 missing=none result=PASS
+[board] 13-loading shot=OK shot_bytes=52357 assertions=2 missing=none result=PASS
+[board] 14-error shot=OK shot_bytes=55995 assertions=3 missing=none result=PASS
+[board] 15-effective-pdf shot=OK shot_bytes=114725 assertions=4 missing=none result=PASS

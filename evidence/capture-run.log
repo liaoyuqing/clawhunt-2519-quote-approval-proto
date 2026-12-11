@@ -1,17 +1,17 @@
 [board] 01-list-pending PASS shot=85501B missing=none
 [board] 02-list-mine PASS shot=82972B missing=none
 [board] 03-list-done PASS shot=72955B missing=none
-[board] 04-detail-supervisor PASS shot=115884B missing=none
-[board] 05-detail-director PASS shot=116036B missing=none
-[board] 06-detail-gm PASS shot=113920B missing=none
-[board] 07-reject-reason-required PASS shot=143993B missing=none
+[board] 04-detail-supervisor PASS shot=116969B missing=none
+[board] 05-detail-director PASS shot=117118B missing=none
+[board] 06-detail-gm PASS shot=115021B missing=none
+[board] 07-reject-reason-required PASS shot=145696B missing=none
 [board] 08-version-diff PASS shot=105206B missing=none
-[board] 09-overtime PASS shot=115087B missing=none
+[board] 09-overtime PASS shot=116210B missing=none
 [board] 10-empty-pending PASS shot=57212B missing=none
-[board] 11-conflict PASS shot=108391B missing=none
-[board] 12-submit-failed PASS shot=114975B missing=none
+[board] 11-conflict PASS shot=109617B missing=none
+[board] 12-submit-failed PASS shot=116094B missing=none
 [board] 13-loading PASS shot=52357B missing=none
 [board] 14-error PASS shot=55995B missing=none
-[board] 15-effective-pdf PASS shot=114725B missing=none
+[board] 15-effective-pdf PASS shot=115848B missing=none
 [summary] boards=15 failed=0
 [summary] evidence=<repo>/evidence

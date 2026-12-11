@@ -55,6 +55,30 @@
     };
   }
 
+
+  // 审批流程条（AC1）：恒定 4 个节点，全部可见。
+  // 设计要点：任一档位下 4 个节点都完整渲染且可读；只有「当前审批层级」高亮为待审批，
+  // 其余层级标注「本次审批不经过本层级」，用可见状态文字表达，而不是隐藏、置灰到不可读或禁用。
+  var FLOW = ['发起人', '招商主管', '运营总监', '总经理'];
+
+  function flowNodes(tier) {
+    var idx = LEVEL_ORDER[tier];
+    if (idx == null) idx = 1;
+    return FLOW.map(function (name, i) {
+      var state = i === 0 ? 'done' : (i === idx ? 'current' : 'not-on-path');
+      var status = state === 'done' ? '已提交' : (state === 'current' ? '待审批' : '本次审批不经过本层级');
+      return {
+        index: i,
+        name: name,
+        state: state,
+        status: status,
+        visible: true,          // 4 个节点恒定可见（DOM 中渲染 + 可读）
+        current: i === idx,
+        onPath: i === idx
+      };
+    });
+  }
+
   // 审批人不能是发起人本人
   function canBeApprover(starterName, candidateName) {
     return String(starterName).trim() !== String(candidateName).trim();
@@ -99,6 +123,7 @@
     deriveLine: deriveLine, deriveQuote: deriveQuote,
     canBeApprover: canBeApprover, isOvertime: isOvertime,
     validateRejectReason: validateRejectReason,
+    FLOW: FLOW, flowNodes: flowNodes,
     diffChanged: diffChanged, diffLines: diffLines
   };
 

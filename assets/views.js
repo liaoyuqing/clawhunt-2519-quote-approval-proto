@@ -9,29 +9,21 @@
   var money = A.money;
   var pct = A.pct;
 
-  var FLOW = ['发起人', '招商主管', '运营总监', '总经理'];
+  var R = global.RULES;
 
   function flowFor(tier) {
-    // 流程条固定 4 个节点；按审批层级决定走到哪一级，其后节点标记为未涉及。
-    var idx = { '招商主管': 1, '运营总监': 2, '总经理': 3 }[tier];
-    if (idx == null) idx = 1;
-    var nodes = [];
-    for (var i = 0; i < FLOW.length; i++) {
-      var cls = 'flow-node';
-      var st = '';
-      if (i === 0) { cls += ' done'; st = '已提交'; }
-      else if (i === idx) { cls += ' current'; st = '待审批'; }
-      else if (i < idx) { cls += ' skip'; st = '未涉及'; }
-      else { cls += ' skip'; st = '未涉及'; }
-      nodes.push({ name: FLOW[i], cls: cls, st: st });
-    }
-    return nodes;
+    // 流程条恒定渲染 4 个节点（AC1）：4 个节点在任一档位下都完整可见、名称与状态文字可读；
+    // 只有当前审批层级高亮为「待审批」，其余层级标注「本次审批不经过本层级」，不隐藏、不置灰到不可读。
+    return R.flowNodes(tier).map(function (n) {
+      var cls = 'flow-node ' + (n.state === 'current' ? 'current' : (n.state === 'done' ? 'done' : 'later'));
+      return { name: n.name, cls: cls, st: n.status, symbol: n.state === 'done' ? '✓' : (n.state === 'current' ? n.name.charAt(0) : '·') };
+    });
   }
 
   function renderFlow(q) {
     var h = '<div class="flow">';
     flowFor(q.tier).forEach(function (n) {
-      h += '<div class="' + n.cls + '"><div class="flow-line"></div><div class="dot">' + (n.cls.indexOf('skip') >= 0 ? '—' : (n.cls.indexOf('done') >= 0 ? '✓' : (n.name === '发起人' ? '发' : n.name.charAt(0)))) + '</div>' +
+      h += '<div class="' + n.cls + '" data-node="' + esc(n.name) + '"><div class="flow-line"></div><div class="dot">' + esc(n.symbol) + '</div>' +
         '<div class="nm">' + esc(n.name) + '</div><div class="st">' + esc(n.st) + '</div></div>';
     });
     h += '</div>';
@@ -173,6 +165,6 @@
   global.VIEWS = {
     renderFlow: renderFlow, flowFor: flowFor, renderDetail: renderDetail,
     summaryCard: summaryCard, overLimitCard: overLimitCard, opinionCard: opinionCard,
-    historyCard: historyCard, overtimeBanner: overtimeBanner, FLOW: FLOW
+    historyCard: historyCard, overtimeBanner: overtimeBanner, FLOW: R.FLOW
   };
 })(window);

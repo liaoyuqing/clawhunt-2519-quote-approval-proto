@@ -9,6 +9,63 @@
   var V2 = global.VIEWS2;
   var esc = A.esc;
 
+  // —— 流程条可见性自检（AC1）——
+  // 在浏览器里用 getComputedStyle + offsetWidth 真算每个 .flow-node 的可见性与文字对比度，
+  // 把结果写进隐藏节点 #flow-selfcheck，供无头截图的 DOM 断言读取（不靠肉眼、不靠字符串猜测）。
+  // 取实际生效的背景色：从元素自身往上找第一个不透明的背景（透明 rgba(0,0,0,0) 不能当黑色）。
+  function _rgba(c) {
+    var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c || '');
+    return m ? [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]] : null;
+  }
+  function _effectiveBg(el) {
+    var n = el;
+    while (n && n.nodeType === 1) {
+      var c = _rgba(getComputedStyle(n).backgroundColor);
+      if (c && c[3] >= 0.5) return [c[0], c[1], c[2]];
+      n = n.parentElement;
+    }
+    return [255, 255, 255];
+  }
+  function _lum(rgb) {
+    function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+  }
+  function _ratio(a, b) { var l1 = _lum(a), l2 = _lum(b); var hi = Math.max(l1, l2), lo = Math.min(l1, l2); return (hi + 0.05) / (lo + 0.05); }
+
+  function flowSelfCheck() {
+    var prev = document.getElementById('flow-selfcheck');
+    if (prev) prev.parentNode.removeChild(prev);
+    var wrap = document.querySelector('.flow');
+    if (!wrap) return;
+    var nodes = [].slice.call(wrap.querySelectorAll('.flow-node'));
+    var bg = _effectiveBg(wrap);
+    var names = [], visible = 0, readable = 0, minRatio = 99;
+    nodes.forEach(function (n) {
+      var nm = n.querySelector('.nm');
+      var st = n.querySelector('.st');
+      var cs = getComputedStyle(nm);
+      var ns = getComputedStyle(n);
+      var text = (nm.textContent || '').trim();
+      var vis = ns.display !== 'none' && ns.visibility !== 'hidden' && ns.visibility !== 'collapse' &&
+        cs.display !== 'none' && cs.visibility !== 'hidden' && text !== '' &&
+        n.offsetWidth > 0 && n.offsetHeight > 0 && nm.offsetWidth > 0;
+      var col = _rgba(cs.color);
+      var ratio = col ? _ratio(col, bg) : 0;
+      if (vis) visible++;
+      if (ratio >= 4.5) readable++;
+      if (ratio < minRatio) minRatio = ratio;
+      names.push(text + '/可见:' + (vis ? '1' : '0') + '/对比度:' + ratio.toFixed(2) + '/状态:' + ((st.textContent || '').trim()));
+    });
+    var out = 'FLOWCHECK nodes=' + nodes.length + ' visible=' + visible + ' readable=' + readable +
+      ' minratio=' + minRatio.toFixed(2) + ' | ' + names.join(' ; ');
+    var el = document.createElement('div');
+    el.id = 'flow-selfcheck';
+    el.setAttribute('data-flowcheck', out);
+    el.style.display = 'none';
+    el.textContent = out;
+    document.body.appendChild(el);
+  }
+
   function render() {
     var p = A.parseHash();
     var segs = p.segs;
@@ -33,6 +90,7 @@
     document.getElementById('app').innerHTML = A.renderShell(inner);
 
     if (q.modal === 'reject') openRejectModal(segs[2], q.demo);
+    flowSelfCheck();
   }
 
   // —— 驳回弹窗（AC2：必须填写原因，未填写无法提交） ——
@@ -202,6 +260,7 @@
   global.PROTO = {
     render: render,
     boards: V2.BOARDS,
-    hash: function () { return global.location.hash; }
+    hash: function () { return global.location.hash; },
+    flowSelfCheck: flowSelfCheck
   };
 })(window);

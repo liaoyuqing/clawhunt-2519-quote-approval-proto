@@ -25,19 +25,19 @@ export const BOARDS = [
     id: '04-detail-supervisor', file: 'board-04-detail-supervisor.png',
     title: '审批详情 · 超出 0-5 个百分点 → 招商主管', ac: 'AC1',
     hash: '#/sales/approvals/QT-2026-00417',
-    assertions: ['审批流程条', '发起人', '招商主管', '运营总监', '总经理', '报价摘要', '超权限明细', '目录总价', '成交总价', '整体折扣率', '审批至 招商主管', '同意', '驳回', '转交', '加签']
+    assertions: ['审批流程条', '发起人', '招商主管', '运营总监', '总经理', 'FLOWCHECK nodes=4 visible=4 readable=4', '本次审批不经过本层级', '报价摘要', '超权限明细', '目录总价', '成交总价', '整体折扣率', '审批至 招商主管', '同意', '驳回', '转交', '加签']
   },
   {
     id: '05-detail-director', file: 'board-05-detail-director.png',
     title: '审批详情 · 超出 5-10 个百分点 → 运营总监', ac: 'AC1',
     hash: '#/sales/approvals/QT-2026-00423',
-    assertions: ['审批流程条', '发起人', '招商主管', '运营总监', '总经理', '超权限明细', '审批至 运营总监', '所需审批层级']
+    assertions: ['审批流程条', '发起人', '招商主管', '运营总监', '总经理', 'FLOWCHECK nodes=4 visible=4 readable=4', '本次审批不经过本层级', '超权限明细', '审批至 运营总监', '所需审批层级']
   },
   {
     id: '06-detail-gm', file: 'board-06-detail-gm.png',
     title: '审批详情 · 超出 10 个百分点以上 → 总经理', ac: 'AC1',
     hash: '#/sales/approvals/QT-2026-00438',
-    assertions: ['审批流程条', '发起人', '招商主管', '运营总监', '总经理', '审批至 总经理', '未涉及']
+    assertions: ['审批流程条', '发起人', '招商主管', '运营总监', '总经理', 'FLOWCHECK nodes=4 visible=4 readable=4', '本次审批不经过本层级', '审批至 总经理']
   },
   {
     id: '07-reject-reason-required', file: 'board-07-reject-reason-required.png',

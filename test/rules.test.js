@@ -18,6 +18,28 @@ test('AC1 流程条固定 4 个节点：发起人 → 招商主管 → 运营总
   assert.strictEqual(flow.length, 4);
 });
 
+
+// AC1 正向用例：任一档位下流程条都恒为 4 个可见节点，后续层级只是「不经过」而不是隐藏/禁用。
+test('AC1 流程条任一档位都恒渲染 4 个可见节点，后续层级为「本次审批不经过本层级」', () => {
+  ['招商主管', '运营总监', '总经理'].forEach((tier) => {
+    const nodes = R.flowNodes(tier);
+    assert.strictEqual(nodes.length, 4, tier + '：流程条必须恒定 4 个节点');
+    assert.deepStrictEqual(nodes.map((n) => n.name), ['发起人', '招商主管', '运营总监', '总经理']);
+    nodes.forEach((n) => {
+      assert.strictEqual(n.visible, true, tier + '：节点「' + n.name + '」必须可见（不是隐藏/不在 DOM）');
+      assert.ok(String(n.name).trim().length > 0, tier + '：节点标题不能为空');
+      assert.ok(String(n.status).trim().length > 0, tier + '：节点「' + n.name + '」状态文字不能为空');
+      assert.notStrictEqual(n.state, 'hidden', tier + '：节点「' + n.name + '」不应是 hidden 状态');
+    });
+    const cur = nodes.filter((n) => n.current);
+    assert.strictEqual(cur.length, 1, tier + '：当前审批层级必须唯一');
+    assert.strictEqual(cur[0].name, tier, tier + '：当前层级应命中该档位');
+    nodes.filter((n) => !n.current && n.name !== '发起人').forEach((n) => {
+      assert.ok(n.status.includes('本次审批不经过本层级'), tier + '：「' + n.name + '」应标注为本次审批不经过本层级');
+      assert.strictEqual(n.onPath, false);
+    });
+  });
+});
 test('AC1 阈值分档：0-5 → 招商主管，5-10 → 运营总监，>10 → 总经理', () => {
   assert.strictEqual(R.levelByExcess(0), '招商主管');
   assert.strictEqual(R.levelByExcess(2.33), '招商主管');
@@ -31,8 +53,8 @@ test('AC1 阈值分档：0-5 → 招商主管，5-10 → 运营总监，>10 → 
 
 test('AC1 三张示例画板各自命中不同审批层级', () => {
   const q1 = M.quotes['QT-2026-00417']; // 超出 3.00 → 招商主管
-  const q2 = M.quotes['QT-2026-00423']; // 超出 8.00 → 运营总监
-  const q3 = M.quotes['QT-2026-00438']; // 超出 15.80 → 总经理
+  const q2 = M.quotes['QT-2026-00423']; // 超出 7.00 → 运营总监
+  const q3 = M.quotes['QT-2026-00438']; // 超出 14.00 → 总经理
   assert.strictEqual(q1.tier, '招商主管');
   assert.strictEqual(q2.tier, '运营总监');
   assert.strictEqual(q3.tier, '总经理');
